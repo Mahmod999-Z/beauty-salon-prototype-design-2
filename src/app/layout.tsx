@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import localFont from "next/font/local";
-import { CursorRig } from "@/components/cursor-rig";
 import { PitchMode } from "@/components/pitch-mode";
 import { ShopPulse } from "@/components/shop-pulse";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { hairSalonJsonLd, salon } from "@/lib/salon";
 import "./globals.css";
+import "@/components/kit/kit.css";
+import { ConceptGuard } from "@/components/kit/concept";
+import { BookingProvider } from "@/components/kit/booking";
+import { bookingSalon, bookingServices, kitTheme } from "@/lib/salon";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -87,11 +90,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <div className="scroll-progress" aria-hidden="true" />
         <ShopPulse />
-        <CursorRig />
-        <SiteHeader />
-        {children}
-        <SiteFooter />
+        <BookingProvider salon={bookingSalon} services={bookingServices} theme={kitTheme}>
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+        </BookingProvider>
         <PitchMode />
+        <ConceptGuard />
       </body>
     </html>
   );

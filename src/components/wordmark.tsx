@@ -16,7 +16,6 @@ export function Wordmark({
   return (
     <span
       className={`group inline-flex items-center gap-2.5 ${className ?? ""}`}
-      data-cursor="pole"
     >
       <BarberPoleMark className="h-7 w-[11px] shrink-0" />
       <span className={`inline-flex flex-col leading-none ${wipe ? "wordmark-wipe" : ""}`}>

@@ -2,6 +2,7 @@ import { CopyValue } from "@/components/copy-value";
 import { MagneticLink } from "@/components/magnetic-link";
 import { MapEmbed } from "@/components/map-embed";
 import { salon } from "@/lib/salon";
+import { SunLight } from "@/components/sun-light";
 
 const whatsappHref = `https://wa.me/${salon.phoneTel.replace("+", "")}?text=${encodeURIComponent(
   `Hoi, ik wil graag langskomen bij ${salon.name}.`,
@@ -13,7 +14,8 @@ const mapsQuery = encodeURIComponent(
 
 export function Contact() {
   return (
-    <section id="contact" className="scroll-mt-20 bg-porcelain">
+    <section id="contact" className="relative isolate scroll-mt-20 bg-porcelain">
+      <SunLight kind="blinds" />
       <div className="grid gap-10 px-6 py-20 sm:px-10 sm:py-28 lg:grid-cols-2 lg:gap-16 lg:px-20 lg:py-32">
         <div className="reveal">
           <p className="font-display text-xs font-bold tracking-[0.22em] text-stripe uppercase">
@@ -29,7 +31,6 @@ export function Contact() {
             href={whatsappHref}
             target="_blank"
             rel="noreferrer"
-            data-cursor="link"
             className="mt-6 inline-flex min-h-11 items-center gap-2 border border-ink/20 bg-paper px-5 font-display text-sm font-bold tracking-tight text-ink shadow-e1 transition-colors hover:border-ink hover:bg-ink hover:text-paper"
           >
             <svg

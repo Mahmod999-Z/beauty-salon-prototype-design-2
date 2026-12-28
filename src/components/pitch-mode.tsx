@@ -46,7 +46,7 @@ function readMetrics(lcp: number | null): Metrics {
 }
 
 /**
- * Xbuilt pitch overlay: type "x" then "b" to show what this page actually
+ * X Built pitch overlay: type "x" then "b" to show what this page actually
  * measured on this load. Every number is read from the Performance API —
  * nothing here is a claim we cannot show on the spot.
  */
@@ -130,12 +130,11 @@ export function PitchMode() {
     >
       <div className="flex items-baseline justify-between gap-4">
         <p className="font-display text-[0.65rem] font-bold tracking-[0.24em] text-stripe uppercase">
-          Xbuilt · live gemeten
+          X Built · live gemeten
         </p>
         <button
           type="button"
           onClick={() => setOpen(false)}
-          data-cursor="link"
           className="font-sans text-xs text-paper/50 transition-colors hover:text-paper"
         >
           Sluiten

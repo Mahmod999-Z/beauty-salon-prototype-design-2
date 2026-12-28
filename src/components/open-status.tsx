@@ -19,15 +19,8 @@ export function OpenStatus({ className }: { className?: string }) {
   if (!status) return null;
 
   return (
-    <span className={`inline-flex items-center gap-1.5 ${className ?? ""}`}>
-      <span
-        aria-hidden="true"
-        className={`h-1.5 w-1.5 rounded-full ${
-          status.open
-            ? "bg-emerald-400 motion-safe:animate-pulse"
-            : "bg-current opacity-40"
-        }`}
-      />
+    <span className={`k-live ${className ?? ""}`} data-open={status.open}>
+      <span aria-hidden="true" className="k-live-line" />
       <span>{status.open ? "Nu open" : "Nu gesloten"}</span>
       <span className="opacity-60">· {status.detail}</span>
     </span>

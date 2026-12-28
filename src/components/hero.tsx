@@ -1,4 +1,5 @@
 import { HeroVideo } from "@/components/hero-video";
+import { BookButton } from "@/components/kit/booking";
 import { OpenStatus } from "@/components/open-status";
 import { salon } from "@/lib/salon";
 
@@ -38,16 +39,14 @@ export function Hero() {
           </p>
 
           <div className="enter enter-d3 mt-9 flex flex-wrap items-center gap-3">
-            <a
-              href={`tel:${salon.phoneTel}`}
-              data-cursor="link"
-              className="inline-flex min-h-13 items-center gap-2 bg-paper px-6 font-display text-base font-bold tracking-tight text-ink shadow-e2 transition-colors hover:bg-stripe hover:text-paper motion-safe:transition-[transform,background-color,color] motion-safe:hover:-translate-y-0.5"
+            <BookButton
+              className="inline-flex min-h-13 cursor-pointer items-center gap-2 bg-paper px-6 font-display text-base font-bold tracking-tight text-ink shadow-e2 transition-colors hover:bg-stripe hover:text-paper motion-safe:transition-[transform,background-color,color] motion-safe:hover:-translate-y-0.5"
             >
-              Bel {salon.phoneDisplay}
-            </a>
+              Boek een stoel
+              <span aria-hidden="true">→</span>
+            </BookButton>
             <a
               href="#diensten"
-              data-cursor="link"
               className="inline-flex min-h-13 items-center border border-paper/35 px-6 font-display text-base font-semibold tracking-tight text-paper transition-colors hover:border-paper hover:bg-paper/10 motion-safe:transition-[transform,border-color,background-color] motion-safe:hover:-translate-y-0.5"
             >
               Prijzen bekijken

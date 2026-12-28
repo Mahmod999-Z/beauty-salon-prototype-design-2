@@ -43,7 +43,6 @@ export function MapEmbed() {
         <button
           type="button"
           onClick={() => setLoaded(true)}
-          data-cursor="link"
           className="mt-5 inline-flex min-h-10 items-center bg-paper px-4 font-display text-sm font-bold tracking-tight text-ink transition-colors hover:bg-stripe hover:text-paper"
         >
           Kaart laden

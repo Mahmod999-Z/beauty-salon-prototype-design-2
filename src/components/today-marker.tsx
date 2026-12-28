@@ -21,11 +21,8 @@ export function TodayMarker({ day }: { day: string }) {
   if (!state?.isToday) return null;
 
   return (
-    <span
-      aria-label="Vandaag"
-      className={`ml-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full align-middle ${
-        state.open ? "bg-emerald-400 motion-safe:animate-pulse" : "bg-current opacity-30"
-      }`}
-    />
+    <span className="ml-2 align-middle font-sans text-[0.65rem] font-semibold tracking-[0.12em] uppercase opacity-60">
+      vandaag{state.open ? ", nu open" : ""}
+    </span>
   );
 }

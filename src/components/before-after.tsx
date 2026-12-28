@@ -44,7 +44,7 @@ export function BeforeAfter() {
       <div className="px-6 py-20 sm:px-10 sm:py-28 lg:px-20 lg:py-32">
         <div className="reveal max-w-2xl">
           <p className="font-display text-xs font-bold tracking-[0.22em] text-stripe uppercase">
-            Xbuilt Studio
+            X Built Studio
           </p>
           <h2 className="mt-3 font-display text-[clamp(2.2rem,5.5vw,4.25rem)] leading-[0.95] font-bold tracking-[-0.04em]">
             Het verschil met een standaard sjabloon.

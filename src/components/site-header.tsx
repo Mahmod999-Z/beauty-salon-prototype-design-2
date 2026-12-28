@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { BookButton } from "@/components/kit/booking";
 import { OpenStatus } from "@/components/open-status";
 import { Wordmark } from "@/components/wordmark";
 import { salon } from "@/lib/salon";
@@ -67,12 +68,12 @@ export function SiteHeader() {
     <header
       className={`fixed inset-x-0 top-0 z-40 text-paper transition-[padding,background] duration-300 ${
         scrolled
-          ? "bg-ink/90 py-2 backdrop-blur-md"
+          ? "bg-ink py-2"
           : "bg-gradient-to-b from-ink/55 via-ink/25 to-transparent py-3"
       }`}
     >
       <div className="flex items-center justify-between gap-4 px-5 sm:px-10 lg:px-20">
-        <a href="#inhoud" aria-label={`${salon.name}, naar boven`} data-cursor="pole">
+        <a href="#inhoud" aria-label={`${salon.name}, naar boven`}>
           <Wordmark
             tone="paper"
             wipe
@@ -86,7 +87,6 @@ export function SiteHeader() {
                 <a
                   href={link.href}
                   aria-current={activeHref === link.href ? "true" : undefined}
-                  data-cursor="link"
                   className={`link-sweep font-sans text-sm font-medium hover:text-paper ${
                     activeHref === link.href
                       ? "is-active text-paper"
@@ -112,13 +112,11 @@ export function SiteHeader() {
               </span>
             </a>
           ) : null}
-          <a
-            href={`tel:${salon.phoneTel}`}
-            data-cursor="link"
-            className="inline-flex min-h-9 items-center bg-paper px-3.5 font-display text-sm font-bold tracking-tight text-ink shadow-e1 transition-colors hover:bg-stripe hover:text-paper sm:px-4"
+          <BookButton
+            className="inline-flex min-h-9 cursor-pointer items-center bg-paper px-3.5 font-display text-sm font-bold tracking-tight text-ink shadow-e1 transition-colors hover:bg-stripe hover:text-paper sm:px-4"
           >
-            Bel nu
-          </a>
+            Boek online
+          </BookButton>
         </div>
       </div>
     </header>

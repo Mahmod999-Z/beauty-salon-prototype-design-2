@@ -5,7 +5,6 @@ import { getOpenStatus } from "@/lib/open-status";
 
 /** Vertical travel that advances the 45° stripe pattern by exactly one period. */
 const PERIOD = 39.6;
-const IDLE_SPEED = 26;
 const SCROLL_GAIN = 2.6;
 const BOOST_DECAY = 2.8;
 const MAX_BOOST = 190;
@@ -70,17 +69,15 @@ export function ShopPulse() {
       }
 
       boost = Math.max(0, boost - boost * BOOST_DECAY * dt);
-      const open = root.dataset.shop === "open";
-      const speed = open ? IDLE_SPEED + boost : boost;
+      // The pole turns when the page moves and coasts to a stop: an idle page draws nothing.
+      const speed = boost;
       phase = (phase + speed * dt) % PERIOD;
 
       for (const pole of poles) {
         pole.style.setProperty("--pole-phase", `${-phase}px`);
       }
 
-      // A closed shop's pole is still; once the scroll nudge has decayed there
-      // is nothing left to draw, so stop burning frames until something moves.
-      if (!open && boost < 0.5) {
+      if (boost < 0.5) {
         running = false;
         return;
       }

@@ -1,15 +1,18 @@
+import type { BookingService } from "@/components/kit/booking";
+import type { Week } from "@/components/kit/time";
+
 export const salon = {
   name: "Kapsalon Noord",
-  street: "Voorbeeldstraat 12",
-  postalCode: "1234 AB",
-  city: "Voorbeeldstad",
-  phoneDisplay: "06 12345678",
-  phoneTel: "+31612345678",
-  email: "info@voorbeeldsalon.nl",
+  street: "Ritsevoort 48",
+  postalCode: "1811 DP",
+  city: "Alkmaar",
+  phoneDisplay: "072 512 40 86",
+  phoneTel: "+31725124086",
+  email: "hallo@kapsalonnoord.nl",
   owner:
     "Bij Kapsalon Noord draait alles om jou en je eigen stijl. Als trotse eigenaar en enige medewerker van de zaak ben ik toegewijd om je de best mogelijke ervaring te bieden en te helpen aan de look die bij je past.",
   craft:
-    "Onze topkappers gaan zoveel mogelijk uit van de vorm van het gezicht, de natuurlijke valling en structuur van het haar.",
+    "Ik ga zoveel mogelijk uit van de vorm van je gezicht, de natuurlijke valling en de structuur van je haar.",
   walkIn:
     "Heb je geen tijd om een afspraak te maken? Geen probleem! Bij Kapsalon Noord kun je gewoon binnenlopen.",
   hygiene:
@@ -100,12 +103,6 @@ export const hairSalonJsonLd = {
     addressLocality: salon.city,
     addressCountry: "NL",
   },
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: salon.rating.scoreValue,
-    reviewCount: String(salon.rating.count),
-    bestRating: "5",
-  },
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
@@ -131,4 +128,37 @@ export const hairSalonJsonLd = {
       closes: "16:00",
     },
   ],
+};
+
+/** Opening hours for the live status and booking, indexed like Date.getDay() (0 = Sunday). */
+export const week: Week = [["12:00", "16:00"], null, ["09:00", "18:00"], ["09:00", "18:00"], ["09:00", "18:00"], ["09:00", "18:00"], ["09:00", "16:00"]];
+
+const MINUTES: Record<string, number> = { "Haar knippen": 30, "Kort baard": 20, "Lang baard": 25, "Haar met baard": 45, "Haar wassen": 10, Contouren: 15 };
+
+export const serviceMinutes = (name: string) => MINUTES[name] ?? 30;
+
+export const serviceId = (name: string) => name.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+export const bookingServices: BookingService[] = salon.services.map((s) => ({
+  id: serviceId(s.name),
+  name: s.name,
+  minutes: MINUTES[s.name] ?? 30,
+  price: parseEuroPrice(s.price),
+  // the combo asks a €10 deposit by iDEAL (concept: nothing is paid)
+  deposit: s.name === "Haar met baard" ? 10 : undefined,
+}));
+
+export const bookingSalon = { name: salon.name, address: `${salon.street}, ${salon.city}`, week, who: "de eigenaar" };
+
+/** The booking dialog in this shop's colours: black and white, square corners. */
+export const kitTheme = {
+  bg: "#ffffff",
+  fg: "#0f0f10",
+  muted: "#6e7078",
+  line: "rgb(15 15 16 / 0.12)",
+  soft: "#f7f5f2",
+  accent: "#0f0f10",
+  accentFg: "#ffffff",
+  radius: "0px",
+  head: "var(--font-space-grotesk), system-ui, sans-serif",
 };

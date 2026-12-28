@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { AnimatedRating } from "@/components/animated-rating";
 import { salon } from "@/lib/salon";
 
@@ -13,18 +12,6 @@ export function Reviews() {
           <div className="reveal mt-5 flex flex-wrap items-baseline gap-x-5 gap-y-2">
             <AnimatedRating value={Number(salon.rating.scoreValue)} />
             <div>
-              <span
-                className="star-fill"
-                style={
-                  {
-                    "--fill": `${(Number(salon.rating.scoreValue) / 5) * 100}%`,
-                  } as CSSProperties
-                }
-                aria-hidden="true"
-              >
-                <span className="stars-base">★★★★★</span>
-                <span className="stars-top">★★★★★</span>
-              </span>
               <p className="mt-1 font-display text-lg font-semibold tracking-tight text-paper/80">
                 van 5 · {salon.rating.count} {salon.rating.source}-reviews
               </p>

@@ -22,7 +22,6 @@ export function CompareSlider({
     <div
       className="compare aspect-4/5 w-full bg-ink"
       style={{ "--pos": `${pos}%` } as CSSProperties}
-      data-cursor="media"
     >
       <Image
         src={before}

@@ -68,26 +68,21 @@ export function HeroVideo() {
     };
   }, []);
 
+  // Decoding video is the most expensive thing on the page: stop it once the hero is scrolled away.
   useEffect(() => {
     const wrap = wrapRef.current;
-    if (!wrap || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
-
-    const onMove = (event: PointerEvent) => {
-      const rect = wrap.getBoundingClientRect();
-      const x = ((event.clientX - rect.left) / rect.width) * 100;
-      const y = ((event.clientY - rect.top) / rect.height) * 100;
-      wrap.style.setProperty("--mx", `${x}%`);
-      wrap.style.setProperty("--my", `${y}%`);
-    };
-
-    wrap.addEventListener("pointermove", onMove);
-    return () => wrap.removeEventListener("pointermove", onMove);
+    const video = videoRef.current;
+    if (!wrap || !video || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) video.play().catch(() => {});
+      else video.pause();
+    });
+    io.observe(wrap);
+    return () => io.disconnect();
   }, []);
 
   return (
-    <div ref={wrapRef} className="hero-media group bg-ink" data-cursor="media">
+    <div ref={wrapRef} className="hero-media bg-ink">
       <div className="hero-poster" aria-hidden="true" />
       <video
         ref={videoRef}
@@ -99,12 +94,15 @@ export function HeroVideo() {
         aria-hidden="true"
         tabIndex={-1}
       />
-      <div className="hero-spotlight absolute inset-0" aria-hidden="true" />
+      {/* Only as dark as the copy needs: heavy at the bottom-left where the text sits, open above. */}
       <div
-        className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/20"
+        className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent"
         aria-hidden="true"
       />
-      <div className="grain absolute inset-0 opacity-50" aria-hidden="true" />
+      <div
+        className="absolute inset-0 bg-gradient-to-r from-ink/45 via-transparent to-transparent"
+        aria-hidden="true"
+      />
     </div>
   );
 }

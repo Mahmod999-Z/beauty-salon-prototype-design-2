@@ -80,7 +80,6 @@ export function BusyMeter() {
             aria-pressed={selected === index}
             aria-label={entry.day}
             onClick={() => setPicked(index)}
-            data-cursor="link"
             className={`min-h-9 px-2.5 font-display text-xs font-bold tracking-[0.08em] uppercase transition-colors ${
               selected === index
                 ? "bg-ink text-paper"
@@ -132,7 +131,7 @@ export function BusyMeter() {
 
           {nowOnChart ? (
             <p className="mt-4 font-sans text-xs text-ink/60">
-              <span className="inline-block h-2 w-2 rounded-full bg-pole align-middle" />{" "}
+              <span className="inline-block h-px w-4 bg-pole align-middle" />{" "}
               Nu, rond {String(nowHour).padStart(2, "0")}:00
             </p>
           ) : null}

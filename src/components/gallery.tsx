@@ -28,7 +28,6 @@ export function Gallery() {
           {photos.map((photo, index) => (
             <li
               key={photo.src}
-              data-cursor="media"
               className={`card-lift reveal reveal-d${index + 1} group relative aspect-4/5 overflow-hidden bg-ink`}
             >
               <Image

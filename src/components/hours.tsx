@@ -1,12 +1,14 @@
 import { TodayMarker } from "@/components/today-marker";
 import { salon } from "@/lib/salon";
+import { SunLight } from "@/components/sun-light";
 
 export function Hours() {
   const weekdays = salon.hours.filter((slot) => !slot.sunday);
   const sunday = salon.hours.find((slot) => slot.sunday);
 
   return (
-    <section id="openingstijden" className="scroll-mt-20 bg-paper">
+    <section id="openingstijden" className="relative isolate scroll-mt-20 bg-paper">
+      <SunLight kind="blinds" />
       <div className="grid gap-10 px-6 py-20 sm:px-10 sm:py-28 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16 lg:px-20 lg:py-32">
         <div className="reveal">
           <p className="font-display text-xs font-bold tracking-[0.22em] text-stripe uppercase">
@@ -22,7 +24,7 @@ export function Hours() {
         </div>
         <div>
           {sunday ? (
-            <div className="glow-pulse reveal bg-stripe px-5 py-6 text-paper sm:px-7 sm:py-8">
+            <div className="reveal bg-stripe px-5 py-6 text-paper sm:px-7 sm:py-8">
               <p className="font-display text-xs font-bold tracking-[0.2em] uppercase">
                 Zondag open
               </p>
