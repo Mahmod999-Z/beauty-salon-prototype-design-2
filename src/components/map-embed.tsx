@@ -11,7 +11,7 @@ const mapsQuery = encodeURIComponent(
  * Click-to-load map. The embed is a Google iframe, which sets third-party
  * cookies the moment it loads — so the page does not load it until someone
  * asks for it. That is what keeps the "geen tracking, geen cookiebanner"
- * claim in `before-after.tsx` literally true on first paint.
+ * claim (no tracking, no cookie banner) true on first paint.
  */
 export function MapEmbed() {
   const [loaded, setLoaded] = useState(false);

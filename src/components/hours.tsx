@@ -1,6 +1,7 @@
 import { TodayMarker } from "@/components/today-marker";
 import { salon } from "@/lib/salon";
 import { SunLight } from "@/components/sun-light";
+import { WeekTimeline } from "@/components/week-timeline";
 
 export function Hours() {
   const weekdays = salon.hours.filter((slot) => !slot.sunday);
@@ -21,6 +22,7 @@ export function Hours() {
             Zes dagen per week open, inclusief zondagmiddag. In {salon.city} is
             dat zeldzaam.
           </p>
+          <WeekTimeline />
         </div>
         <div>
           {sunday ? (

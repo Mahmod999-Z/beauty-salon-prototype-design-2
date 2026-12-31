@@ -1,6 +1,8 @@
 import { CompareSlider } from "@/components/compare-slider";
 import Image from "next/image";
 import { salon } from "@/lib/salon";
+import { BookButton } from "@/components/kit/booking";
+import { serviceId } from "@/lib/salon";
 
 const photos = [
   {
@@ -70,6 +72,17 @@ export function Gallery() {
               wat bij je past? Loop binnen — we kijken samen naar de vorm van je
               gezicht en de val van je haar.
             </p>
+            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-ink/12 pt-6">
+              <BookButton
+                service={serviceId("Haar knippen")}
+                className="inline-flex min-h-11 cursor-pointer items-center bg-ink px-5 font-display text-sm font-bold tracking-tight text-paper transition-colors hover:bg-pole"
+              >
+                Boek je knipbeurt
+              </BookButton>
+              <p className="font-sans text-sm text-ink/60">
+                Kort of langer: zelfde prijs, {salon.services.find((s) => s.name === "Haar knippen")?.price}
+              </p>
+            </div>
             <p className="mt-5 max-w-md font-sans text-[0.68rem] leading-relaxed text-ink/45">
               Voorbeeldfoto&apos;s van twee verschillende modellen, puur ter
               illustratie van lengte. Dit is geen voor-en-na van één klant.

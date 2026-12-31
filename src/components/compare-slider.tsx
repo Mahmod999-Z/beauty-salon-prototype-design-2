@@ -41,7 +41,7 @@ export function CompareSlider({
         />
       </div>
 
-      <span className="absolute top-3 left-3 z-10 bg-ink/70 px-2.5 py-1 font-display text-[0.6rem] font-bold tracking-[0.18em] text-paper/80 uppercase backdrop-blur-sm">
+      <span className="absolute top-3 left-3 z-10 bg-ink/85 px-2.5 py-1 font-display text-[0.6rem] font-bold tracking-[0.18em] text-paper/80 uppercase">
         {beforeLabel}
       </span>
       <span className="absolute top-3 right-3 z-10 bg-paper/90 px-2.5 py-1 font-display text-[0.6rem] font-bold tracking-[0.18em] text-ink uppercase">

@@ -1,4 +1,3 @@
-import { BeforeAfter } from "@/components/before-after";
 import { CallBar } from "@/components/call-bar";
 import { Contact } from "@/components/contact";
 import { Gallery } from "@/components/gallery";
@@ -18,7 +17,6 @@ export default function Home() {
         <Reviews />
         <Hours />
         <Hygiene />
-        <BeforeAfter />
         <Contact />
       </main>
       <CallBar />

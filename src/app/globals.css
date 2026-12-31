@@ -855,3 +855,9 @@ html[data-shop="closed"] .pole-stripes {
   -webkit-mask-image: linear-gradient(108deg, transparent 22%, #000 58%, #000 86%, transparent 100%);
   mask-image: linear-gradient(108deg, transparent 22%, #000 58%, #000 86%, transparent 100%);
 }
+
+/* the hero film, graded crisper: more contrast and a touch more light, so the clipper and
+   the fade read sharp instead of soft */
+.hero-video-el {
+  filter: contrast(1.14) brightness(1.07) saturate(1.05);
+}

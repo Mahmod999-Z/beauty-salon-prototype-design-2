@@ -96,7 +96,7 @@ export function HeroVideo() {
       />
       {/* Only as dark as the copy needs: heavy at the bottom-left where the text sits, open above. */}
       <div
-        className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent"
+        className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent"
         aria-hidden="true"
       />
       <div
